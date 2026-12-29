@@ -288,7 +288,7 @@ func createCanvasInner(ctx context.Context, pc *parallelContext, ch <-chan *psd.
 	defer pc.Done()
 	for l := range ch {
 		var ld layerImage
-		if l.HasImage() && !l.Rect.Empty() {
+		if l.HasImage() {
 			r, g, b := l.Channel[0].Data, l.Channel[1].Data, l.Channel[2].Data
 			var a []byte
 			if ach, ok := l.Channel[-1]; ok {
