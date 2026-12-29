@@ -49,9 +49,9 @@ func (l *Layer) Visible() bool {
 	return l.Flags&2 == 0
 }
 
-// HasImage returns whether the layer has an image data.
+// HasImage returns whether the layer has non-empty image bounds and is not a section divider.
 func (l *Layer) HasImage() bool {
-	return l.SectionDividerSetting.Type == 0
+	return l.SectionDividerSetting.Type == 0 && !l.Rect.Empty()
 }
 
 // Folder returns whether the layer is folder(group layer).
